@@ -617,13 +617,15 @@ nav a:hover{background:rgba(255,255,255,.14)}
 nav a.cta{background:#fff;color:var(--ink);font-weight:700;
   padding-left:clamp(4px,1.6vw,13px);padding-right:clamp(4px,1.6vw,13px)}
 nav .nav-short{display:none}
-/* Os seis itens ficam na barra sempre, numa fileira só.
+/* Os sete itens ficam na barra sempre, numa fileira só.
    No celular a letra diminui bem e os nomes encurtam
    (Tratamentos vira Tratar, Depoimento vira Relato,
-   Localização vira Local), para os seis caberem lado a
-   lado sem uma palavra encostar na outra. A letra é
-   medida pela largura da tela (vw), então continua
-   cabendo mesmo com a letra do aparelho aumentada. */
+   Localização vira Local); Atendimento fica escrito por
+   inteiro, como o Xavier pediu, e a célula dele ganha a
+   largura da palavra (flex automático, não igual para
+   todos). A letra é medida pela largura da tela (vw),
+   então continua cabendo mesmo com a letra do aparelho
+   aumentada. */
 @media(max-width:720px){
   /* ancorada nas duas bordas da tela visível (left/right), sem
      largura em vw: em alguns celulares o vw é maior que a tela
@@ -634,8 +636,8 @@ nav .nav-short{display:none}
     display:flex;flex-wrap:nowrap}
   nav .nav-full{display:none}
   nav .nav-short{display:inline}
-  nav a{flex:1 1 0;min-width:0;justify-content:center;padding:10px 1px;border-radius:99px;
-    font-size:clamp(9px,2.8vw,11.5px);letter-spacing:-.02em;min-height:44px}
+  nav a{flex:1 1 auto;min-width:0;justify-content:center;padding:10px 1px;border-radius:99px;
+    font-size:clamp(8px,2.35vw,10.5px);letter-spacing:-.02em;min-height:44px}
   nav a.cta{padding-left:1px;padding-right:1px}
   body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
@@ -928,7 +930,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <div id="cursor" aria-hidden="true"><span></span></div>
 <div class="avail-fixed">
   <a class="avail" id="availBar" href="#agenda" data-cursor="Agendar ↗" aria-label="Disponível para agendar: abrir a agenda e marcar uma sessão">
-    <img src="assets/asset-2.jpg" alt="">
+    <img src="assets/asset-1.jpg" alt="">
     <span class="txt">Disponível para agendar<small>Responde no WhatsApp</small></span>
     <span class="dot" aria-hidden="true"></span>
   </a>
@@ -1001,7 +1003,7 @@ details[open] summary::after{transform:rotate(180deg)}
       <p class="hero-note"><span><b>R$ 99</b> sessão online</span><span><b>R$ 149</b> presencial</span><span><b>Seg a sex</b>, 8h às 18h</span></p>
     </div>
     <a class="photo-card" id="photoCard" href="#agenda" data-cursor="Agendar ↗" aria-label="Abrir a agenda e marcar uma sessão: sessão online por R$ 99">
-      <img src="assets/asset-3.jpg" alt="Xavier, hipnólogo clínico, em frente a uma lua cheia">
+      <img src="assets/asset-1.jpg" alt="Xavier, hipnólogo clínico, em frente a uma lua cheia">
       <div class="tags"><span class="tag">Hipnose clínica</span><span class="tag">Online e presencial</span></div>
       <div class="chip">
         <div><b>Sessão online</b><span>Por videochamada, de onde você estiver</span></div>
@@ -1113,7 +1115,7 @@ details[open] summary::after{transform:rotate(180deg)}
         <video id="depoimentoVideo" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/asset-4.jpg" aria-label="Vídeo de depoimento da passageira atendida em Itapema, Santa Catarina, conversando com o Xavier">
           <source src="assets/asset-5.mp4" type="video/mp4">
           <track kind="captions" src="assets/asset-6.bin" srclang="pt-BR" label="Português">
-          Seu navegador não reproduz este vídeo. <a href="assets/asset-7.mp4">Baixar o depoimento em vídeo</a>
+          Seu navegador não reproduz este vídeo. <a href="assets/asset-5.mp4">Baixar o depoimento em vídeo</a>
         </video>
         <p class="video-caption video-caption-first" id="videoCaption" aria-hidden="true"><span><b>Xavier:</b> E aí, tudo bem?</span></p>
       </div>
@@ -1140,7 +1142,7 @@ details[open] summary::after{transform:rotate(180deg)}
         <video id="depoimento2Video" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/asset-8.jpg" aria-label="Vídeo da demonstração de hipnose para dor em Concepción, Paraguai: Xavier conversa com o cliente atendido, sentado">
           <source src="assets/asset-9.mp4" type="video/mp4">
           <track kind="captions" src="assets/asset-10.bin" srclang="pt-BR" label="Português">
-          Seu navegador não reproduz este vídeo. <a href="assets/asset-11.mp4">Baixar a demonstração em vídeo</a>
+          Seu navegador não reproduz este vídeo. <a href="assets/asset-9.mp4">Baixar a demonstração em vídeo</a>
         </video>
         <p class="video-caption video-caption-second" id="video2Caption" aria-hidden="true"><span><b>Xavier:</b> Você está sentindo sua perna?</span></p>
       </div>
@@ -1203,7 +1205,7 @@ details[open] summary::after{transform:rotate(180deg)}
         <video id="depoimento3Video" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/asset-12.jpg" aria-label="Vídeo do relato do Antônio, vigilante do Frigorífico Concepción, contando que a dor no pescoço parou depois da hipnose">
           <source src="assets/asset-13.mp4" type="video/mp4">
           <track kind="captions" src="assets/asset-14.bin" srclang="pt-BR" label="Português">
-          Seu navegador não reproduz este vídeo. <a href="assets/asset-15.mp4">Baixar o relato em vídeo</a>
+          Seu navegador não reproduz este vídeo. <a href="assets/asset-13.mp4">Baixar o relato em vídeo</a>
         </video>
         <p class="video-caption video-caption-third" id="video3Caption" aria-hidden="true"><span><b>Xavier:</b> Vamos lá, Antônio!</span></p>
       </div>
@@ -1254,8 +1256,8 @@ details[open] summary::after{transform:rotate(180deg)}
 <section class="sala reveal" id="sala-online">
   <div class="wrap">
     <div class="sala-head">
-      <p class="k">Atendimento online</p>
-      <h2>Sala online ao vivo no Google Meet</h2>
+      <p class="k">Atendimento</p>
+      <h2>Atendimento online ao vivo no Google Meet</h2>
       <p class="sub">A sessão online é pelo Google Meet, sem custo de videochamada: você e o Xavier se veem e conversam ao vivo, de onde você estiver. É aqui, neste monitor, que você entra.</p>
     </div>
 
@@ -1294,7 +1296,7 @@ details[open] summary::after{transform:rotate(180deg)}
     <button type="button" class="agenda-close" id="agendaClose" aria-label="Fechar a agenda">✕</button>
     <div class="agenda-info">
       <div class="who">
-        <img src="assets/asset-16.jpg" alt="">
+        <img src="assets/asset-1.jpg" alt="">
         <div><b>Hipnose Xavier</b><span>Hipnose clínica · Ponta Porã e online</span></div>
       </div>
       <h2 id="agendaTitle">Agende sua sessão</h2>
@@ -1350,7 +1352,7 @@ details[open] summary::after{transform:rotate(180deg)}
   <div class="faq-grid">
     <div class="bluebox">
       <p class="k">Perguntas frequentes</p>
-      <img src="assets/asset-17.jpg" alt="Hipnólogo Xavier">
+      <img src="assets/asset-1.jpg" alt="Hipnólogo Xavier">
       <h3>Tem outra pergunta? Vamos conversar.</h3>
       <p>Chame no WhatsApp e conte o que você quer tratar. Sem compromisso.</p>
       <a class="btn white" href="https://wa.me/5567991717912?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20hipnose%20cl%C3%ADnica.">Chamar no WhatsApp</a>
@@ -1408,12 +1410,13 @@ details[open] summary::after{transform:rotate(180deg)}
 </footer>
 
 <nav aria-label="Seções">
-  <img class="nav-av" src="assets/asset-18.jpg" alt="">
+  <img class="nav-av" src="assets/asset-1.jpg" alt="">
   <div class="links">
     <a href="#inicio">Início</a>
     <a href="#tratamentos" aria-label="Tratamentos"><span class="nav-full">Tratamentos</span><span class="nav-short">Tratar</span></a>
     <a href="#depoimento" aria-label="Depoimento"><span class="nav-full">Depoimento</span><span class="nav-short">Relato</span></a>
     <a href="#sessoes">Sessões</a>
+    <a href="#sala-online">Atendimento</a>
     <a href="#local" aria-label="Localização"><span class="nav-full">Localização</span><span class="nav-short">Local</span></a>
     <a class="cta" href="#agenda">Agendar</a>
   </div>
@@ -1455,7 +1458,7 @@ details[open] summary::after{transform:rotate(180deg)}
             ((e.target.id==='depoimento2'||e.target.id==='depoimento3')&&a.getAttribute('href')==='#depoimento'));});}
       });
     },{rootMargin:'-38% 0px -55% 0px'});
-    ['inicio','tratamentos','depoimento','depoimento2','depoimento3','sessoes','local'].forEach(function(id){
+    ['inicio','tratamentos','depoimento','depoimento2','depoimento3','sessoes','sala-online','local'].forEach(function(id){
       var s=document.getElementById(id);if(s)nio.observe(s);});
   }
 
