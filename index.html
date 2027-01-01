@@ -369,6 +369,54 @@ h1 .blue{color:var(--blue)}
 .price-note{margin-top:26px;color:var(--mut);font-size:15px;display:flex;gap:10px;align-items:flex-start}
 .price-note .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;margin-top:8px}
 
+/* ---------- sala online ao vivo ---------- */
+/* monitor da sala online dentro do próprio site: a pessoa cola
+   o link do Google Meet da sessão dela e entra por aqui */
+.sala{background:var(--dark);color:#fff}
+.sala .sub{color:#aeaeb2}
+.sala-head{max-width:760px}
+.sala-monitor{position:relative;margin-top:36px;border-radius:24px;overflow:hidden;background:#000;
+  aspect-ratio:16/9;box-shadow:0 24px 56px rgba(0,0,0,.4)}
+.sala-monitor iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sala-wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;
+  background:linear-gradient(rgba(10,10,14,.62),rgba(10,10,14,.78)),url(assets/0e36f12fb97b.jpg) center 18%/cover}
+.sala-wait[hidden]{display:none}
+.sala-live{display:inline-flex;align-items:center;gap:9px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);
+  border-radius:99px;padding:8px 16px;font-size:13.5px;font-weight:700}
+.sala-live i{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;
+  box-shadow:0 0 0 0 rgba(53,199,89,.55);animation:salaPulse 1.8s ease-out infinite}
+@keyframes salaPulse{0%{box-shadow:0 0 0 0 rgba(53,199,89,.55)}100%{box-shadow:0 0 0 12px rgba(53,199,89,0)}}
+.sala-wait h3{font-size:clamp(24px,3.4vw,36px);margin-top:20px}
+.sala-wait p{color:#d1d1d6;margin:10px auto 0;max-width:46ch}
+.sala-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.sala-actions .btn{flex:1 1 220px;font-size:16.5px;padding:17px 24px;min-height:58px}
+.sala-actions .btn.green{background:#128c4a;border-color:#128c4a}
+.sala-actions .btn.green::after{background:var(--blue)}
+.sala-actions .btn.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.sala-actions .btn.outline::after{background:#fff}
+.sala-actions .btn.outline:hover{color:var(--ink)}
+.sala-actions [hidden]{display:none}
+.sala-code{display:grid;gap:8px;margin-top:26px;font-weight:600;font-size:15px}
+.sala-code input{height:58px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);
+  background:#000;color:#fff;padding:0 18px;font:600 18px "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.04em}
+.sala-code input::placeholder{color:#8e8e93;font-weight:500;letter-spacing:0}
+.sala-code small{color:#aeaeb2;font-weight:500;font-size:13.5px}
+.sala-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.sala-step{background:#000;border-radius:16px;padding:24px}
+.sala-step .num{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;
+  place-items:center;font-weight:700;font-size:15px;margin-bottom:18px}
+.sala-step p{color:#aeaeb2;margin-top:7px;font-size:15px}
+.sala-note{color:#aeaeb2;font-size:14.5px;margin-top:22px;max-width:72ch}
+.sala-note b{color:#fff}
+@media(max-width:760px){.sala-steps{grid-template-columns:1fr}.sala-step .num{margin-bottom:12px}}
+@media(max-width:640px){
+  .sala-monitor{aspect-ratio:4/5;margin-top:26px;border-radius:20px}
+  .sala-wait{padding:22px 18px}
+  .sala-actions{flex-direction:column}
+  .sala-actions .btn{flex:none;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sala-live i{animation:none}}
+
 /* ---------- FAQ ---------- */
 .faq-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
 .bluebox{background:linear-gradient(150deg,#0057d9,#0072ff 60%,#3d94ff);color:#fff;border-radius:20px;
@@ -903,7 +951,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="wrap topbar">
   <a class="brand" href="#inicio"><span class="mark">HX</span><span>Hipnose Xavier<small>Ponta Porã · MS e online</small></span></a>
   <a class="avail" id="availBar" href="#agenda" data-cursor="Agendar ↗" aria-label="Disponível para agendar: abrir a agenda e marcar uma sessão">
-    <img src="assets/c548dea9931a.jpg" alt="">
+    <img src="assets/0e36f12fb97b.jpg" alt="">
     <span class="txt">Disponível para agendar<small>Responde no WhatsApp</small></span>
     <span class="dot" aria-hidden="true"></span>
   </a>
@@ -925,7 +973,7 @@ details[open] summary::after{transform:rotate(180deg)}
       <p class="hero-note"><span><b>R$ 99</b> sessão online</span><span><b>R$ 149</b> presencial</span><span><b>Seg a sex</b>, 8h às 18h</span></p>
     </div>
     <a class="photo-card" id="photoCard" href="#agenda" data-cursor="Agendar ↗" aria-label="Abrir a agenda e marcar uma sessão: sessão online por R$ 99">
-      <img src="assets/c548dea9931a.jpg" alt="Xavier, hipnólogo clínico, em frente a uma lua cheia">
+      <img src="assets/0e36f12fb97b.jpg" alt="Xavier, hipnólogo clínico, em frente a uma lua cheia">
       <div class="tags"><span class="tag">Hipnose clínica</span><span class="tag">Online e presencial</span></div>
       <div class="chip">
         <div><b>Sessão online</b><span>Por videochamada, de onde você estiver</span></div>
@@ -1034,10 +1082,10 @@ details[open] summary::after{transform:rotate(180deg)}
     </div>
     <figure class="video-frame">
       <div class="video-wrap">
-        <video id="depoimentoVideo" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/4bad982c6166.jpg" aria-label="Vídeo de depoimento da passageira atendida em Itapema, Santa Catarina, conversando com o Xavier">
-          <source src="assets/eb0cc8bb0cfd.mp4" type="video/mp4">
-          <track kind="captions" src="assets/8e7ae4979b50.vtt" srclang="pt-BR" label="Português">
-          Seu navegador não reproduz este vídeo. <a href="assets/eb0cc8bb0cfd.mp4">Baixar o depoimento em vídeo</a>
+        <video id="depoimentoVideo" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/8f64a0c65371.jpg" aria-label="Vídeo de depoimento da passageira atendida em Itapema, Santa Catarina, conversando com o Xavier">
+          <source src="assets/5ac5c449647a.mp4" type="video/mp4">
+          <track kind="captions" src="assets/90e8e8e68aa2.vtt" srclang="pt-BR" label="Português">
+          Seu navegador não reproduz este vídeo. <a href="assets/5ac5c449647a.mp4">Baixar o depoimento em vídeo</a>
         </video>
         <p class="video-caption video-caption-first" id="videoCaption" aria-hidden="true"><span><b>Xavier:</b> E aí, tudo bem?</span></p>
       </div>
@@ -1061,10 +1109,10 @@ details[open] summary::after{transform:rotate(180deg)}
              limpo e a legenda são os mesmos. preload="metadata"
              igual aos outros dois vídeos, para abrir e rodar sem
              demora e o controle de tela cheia já vir acionável. -->
-        <video id="depoimento2Video" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/05a64e07e042.jpg" aria-label="Vídeo da demonstração de hipnose para dor em Concepción, Paraguai: Xavier conversa com o cliente atendido, sentado">
-          <source src="assets/9bfd9e9570f5.mp4" type="video/mp4">
-          <track kind="captions" src="assets/5fe307cfa107.vtt" srclang="pt-BR" label="Português">
-          Seu navegador não reproduz este vídeo. <a href="assets/9bfd9e9570f5.mp4">Baixar a demonstração em vídeo</a>
+        <video id="depoimento2Video" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/4681a6607417.jpg" aria-label="Vídeo da demonstração de hipnose para dor em Concepción, Paraguai: Xavier conversa com o cliente atendido, sentado">
+          <source src="assets/a185a08e63b3.mp4" type="video/mp4">
+          <track kind="captions" src="assets/77ed0e04e9a9.vtt" srclang="pt-BR" label="Português">
+          Seu navegador não reproduz este vídeo. <a href="assets/a185a08e63b3.mp4">Baixar a demonstração em vídeo</a>
         </video>
         <p class="video-caption video-caption-second" id="video2Caption" aria-hidden="true"><span><b>Xavier:</b> Você está sentindo sua perna?</span></p>
       </div>
@@ -1124,10 +1172,10 @@ details[open] summary::after{transform:rotate(180deg)}
     </div>
     <figure class="video-frame tall">
       <div class="video-wrap">
-        <video id="depoimento3Video" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/0b370252bb4c.jpg" aria-label="Vídeo do relato do Antônio, vigilante do Frigorífico Concepción, contando que a dor no pescoço parou depois da hipnose">
-          <source src="assets/b0256f53e1cf.mp4" type="video/mp4">
-          <track kind="captions" src="assets/b27e858b980e.vtt" srclang="pt-BR" label="Português">
-          Seu navegador não reproduz este vídeo. <a href="assets/b0256f53e1cf.mp4">Baixar o relato em vídeo</a>
+        <video id="depoimento3Video" controls playsinline controlsList="nofullscreen nodownload" disablepictureinpicture preload="metadata" poster="assets/ac9e58354a0d.jpg" aria-label="Vídeo do relato do Antônio, vigilante do Frigorífico Concepción, contando que a dor no pescoço parou depois da hipnose">
+          <source src="assets/9424c0797cdb.mp4" type="video/mp4">
+          <track kind="captions" src="assets/8f6bd67693da.vtt" srclang="pt-BR" label="Português">
+          Seu navegador não reproduz este vídeo. <a href="assets/9424c0797cdb.mp4">Baixar o relato em vídeo</a>
         </video>
         <p class="video-caption video-caption-third" id="video3Caption" aria-hidden="true"><span><b>Xavier:</b> Vamos lá, Antônio!</span></p>
       </div>
@@ -1155,6 +1203,7 @@ details[open] summary::after{transform:rotate(180deg)}
         <div class="price-row"><span class="price">R$ 99</span><span class="per">/ sessão</span></div>
         <ul><li>100% online por videochamada</li><li>Avaliação completa</li><li>Foco em questão pontual</li></ul>
         <a class="btn" href="#agenda" data-plan-link="0">Agendar online · R$ 99</a>
+        <a class="btn ghost" href="#sala-online" style="margin-top:10px">Entrar na sala do Google Meet</a>
       </article>
       <article class="plan">
         <div class="top"><h3>Sessão Presencial</h3></div>
@@ -1174,12 +1223,50 @@ details[open] summary::after{transform:rotate(180deg)}
   </div>
 </section>
 
+<section class="sala reveal" id="sala-online">
+  <div class="wrap">
+    <div class="sala-head">
+      <p class="k">Atendimento online</p>
+      <h2>Sala online ao vivo no Google Meet</h2>
+      <p class="sub">A sessão online é pelo Google Meet, sem custo de videochamada: você e o Xavier se veem e conversam ao vivo, de onde você estiver. É aqui, neste monitor, que você entra.</p>
+    </div>
+
+    <div class="sala-monitor" id="salaMonitor">
+      <div class="sala-wait" id="salaWait">
+        <div>
+          <span class="sala-live"><i aria-hidden="true"></i>Google Meet · atendimento online</span>
+          <h3>Pronto para a sua sessão?</h3>
+          <p>Cole abaixo o link do Google Meet da sua sessão. Cada sessão tem o seu link, só seu — o Xavier entra pelo mesmo link.</p>
+        </div>
+      </div>
+    </div>
+
+    <label class="sala-code">Link do Google Meet da sua sessão
+      <input id="salaCode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Cole aqui o link do Meet que você recebeu">
+      <small>Não compartilhe o link da sua sessão com outra pessoa. O Meet abre na janela dele, do jeito que o Google exige.</small>
+    </label>
+
+    <div class="sala-actions">
+      <button type="button" class="btn green" id="salaEnter">Entrar no Google Meet ao vivo</button>
+      <a class="btn outline" href="https://wa.me/5567991717912?text=Ol%C3%A1%21%20Estou%20entrando%20no%20Google%20Meet%20para%20a%20minha%20sess%C3%A3o%20online." target="_blank" rel="noopener">Avisar no WhatsApp que cheguei</a>
+    </div>
+
+    <div class="sala-steps">
+      <article class="sala-step"><span class="num">1</span><h3>Agende e guarde o link</h3><p>Marque o dia e o horário na agenda ou pelo WhatsApp e guarde o link do Google Meet da sua sessão. A sessão online custa R$ 99.</p></article>
+      <article class="sala-step"><span class="num">2</span><h3>Entre no horário</h3><p>Volte a esta página, cole o link do Meet aqui em cima e aperte “Entrar no Google Meet ao vivo”.</p></article>
+      <article class="sala-step"><span class="num">3</span><h3>Permita câmera e microfone</h3><p>Quando o aparelho perguntar, permita a câmera e o microfone para o Xavier ver e ouvir você.</p></article>
+    </div>
+
+    <p class="sala-note"><b>Não achou o link do Meet?</b> Chame o Xavier no WhatsApp que ele manda o link da sua sessão. Se ele ainda não tiver entrado, aguarde um instante na sala do Meet — ele entra pelo mesmo link para receber você.</p>
+  </div>
+</section>
+
 <section id="agenda" aria-labelledby="agendaTitle">
   <div class="agenda-box">
     <button type="button" class="agenda-close" id="agendaClose" aria-label="Fechar a agenda">✕</button>
     <div class="agenda-info">
       <div class="who">
-        <img src="assets/c548dea9931a.jpg" alt="">
+        <img src="assets/0e36f12fb97b.jpg" alt="">
         <div><b>Hipnose Xavier</b><span>Hipnose clínica · Ponta Porã e online</span></div>
       </div>
       <h2 id="agendaTitle">Agende sua sessão</h2>
@@ -1235,14 +1322,14 @@ details[open] summary::after{transform:rotate(180deg)}
   <div class="faq-grid">
     <div class="bluebox">
       <p class="k">Perguntas frequentes</p>
-      <img src="assets/c548dea9931a.jpg" alt="Hipnólogo Xavier">
+      <img src="assets/0e36f12fb97b.jpg" alt="Hipnólogo Xavier">
       <h3>Tem outra pergunta? Vamos conversar.</h3>
       <p>Chame no WhatsApp e conte o que você quer tratar. Sem compromisso.</p>
       <a class="btn white" href="https://wa.me/5567991717912?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20hipnose%20cl%C3%ADnica.">Chamar no WhatsApp</a>
     </div>
     <div>
       <h2 style="margin-bottom:22px">Ficou com dúvidas?</h2>
-      <details><summary>O atendimento pode ser online?</summary><p>Sim, por videochamada, de onde você estiver. A sessão online custa R$ 99.</p></details>
+      <details><summary>O atendimento pode ser online?</summary><p>Sim, pelo Google Meet, de onde você estiver. A sessão online custa R$ 99. No horário combinado, cole o link do Meet da sua sessão na sala online aqui do site, aperte “Entrar no Google Meet ao vivo” e permita a câmera e o microfone.</p></details>
       <details><summary>Quanto custa cada sessão?</summary><p>Online R$ 99 e presencial R$ 149. O combo de 3 sessões presenciais sai por R$ 259 — 42% de desconto sobre R$ 447.</p></details>
       <details><summary>Posso parcelar?</summary><p>O combo de 3 sessões presenciais pode ser pago em até 3x sem juros no cartão.</p></details>
       <details><summary>Quais são os horários?</summary><p>Segunda a sexta, das 8h às 18h, com hora marcada no Google Agenda ou pelo WhatsApp.</p></details>
@@ -1293,7 +1380,7 @@ details[open] summary::after{transform:rotate(180deg)}
 </footer>
 
 <nav aria-label="Seções">
-  <img class="nav-av" src="assets/c548dea9931a.jpg" alt="">
+  <img class="nav-av" src="assets/0e36f12fb97b.jpg" alt="">
   <div class="links">
     <a href="#inicio">Início</a>
     <a href="#tratamentos" aria-label="Tratamentos"><span class="nav-full">Tratamentos</span><span class="nav-short">Tratar</span></a>
@@ -2185,6 +2272,33 @@ details[open] summary::after{transform:rotate(180deg)}
         }
       },600);
     });
+  });
+
+  /* sala online ao vivo no Google Meet: cada sessão tem o seu
+     link do Meet, que a pessoa cola aqui no monitor do site.
+     O Google nao deixa o Meet abrir dentro de outra pagina,
+     entao o botao abre a sala do Meet na janela dele, ja no
+     link daquela sessao. Aceita o link inteiro ou so o codigo
+     da reuniao (abc-defg-hij). */
+  var salaCode=document.getElementById('salaCode'),
+      salaEnter=document.getElementById('salaEnter');
+  function salaMeetUrl(){
+    var v=(salaCode?salaCode.value:'').trim().toLowerCase();
+    var m=v.match(/meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/)||v.match(/^([a-z]{3}-[a-z]{4}-[a-z]{3})$/);
+    return m?'https://meet.google.com/'+m[1]:null;
+  }
+  if(salaCode)salaCode.addEventListener('input',function(){salaCode.setCustomValidity('');});
+  if(salaEnter)salaEnter.addEventListener('click',function(){
+    var url=salaMeetUrl();
+    if(!url){
+      if(salaCode){
+        salaCode.setCustomValidity('Cole aqui o link do Google Meet da sua sessao. Se nao achou o link, chame o Xavier no WhatsApp.');
+        salaCode.reportValidity();
+        salaCode.focus();
+      }
+      return;
+    }
+    window.open(url,'_blank','noopener');
   });
 })();
 </script>
